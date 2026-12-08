@@ -40,9 +40,58 @@ function densityChart(rows: Density[], reference: number): PlotLayout {
   }
 }
 
-export function evaluate(items: Item[], parameters: Parameters): Result {
+/** 单道具复算结论：待重测，或给出保守密度区间与标线关系。 */
+export type ItemVerdict =
+  | { kind: 'retest'; reason: string }
+  | {
+      kind: 'density'
+      status: 'below' | 'above' | 'cross'
+      volume: number
+      volumeRange: Interval
+      density: number
+      range: Interval
+      crosses: boolean
+      finding: Finding
+    }
+
+export function analyzeItem(item: Item, parameters: Parameters): ItemVerdict {
   const sight = boundedInput(parameters.sightAllowance, 0.2, 0, 5)
   const massError = boundedInput(parameters.massAllowance, 0.1, 0, 10)
+  const reference = boundedInput(parameters.reference, 1, 0.1, 10)
+  const {values, name: title, id} = item
+  const retry = (detail: string): ItemVerdict => ({kind: 'retest', reason: detail})
+  if (values.setup !== '完全浸没且无气泡') {
+    return retry(`浸没检查：${values.setup || '尚未登记'}。复查夹具、气泡和浸没深度后重抄液面。`)
+  }
+
+  const [mass, capacity, graduation, before, after] =
+    [values.mass, values.capacity, values.graduation, values.initial, values.final].map(numberInput)
+  if (![mass, capacity, graduation, before, after].every(Number.isFinite)
+      || mass <= 0 || mass > 2000 || capacity <= 0 || capacity > 250
+      || graduation <= 0 || graduation > capacity || before < 0 || after > capacity || after <= before) {
+    return retry('核对量筒容量和格距。浸没后读数须大于初读，两次液面须在量筒可读范围内。')
+  }
+  const volume = after - before
+  const volumeError = graduation + 2 * sight
+  const volumeRange = {low: volume - volumeError, high: volume + volumeError}
+  if (volumeRange.low <= epsilon) {
+    return retry(`排水差 ${fixed(volume)} mL，体积区间 ${interval(volumeRange, 'mL')} 触及零。换细格量筒，重新读取两次液面。`)
+  }
+
+  const density = mass / volume
+  const range = {low: Math.max(0, mass - massError) / volumeRange.high, high: (mass + massError) / volumeRange.low}
+  const crosses = range.low <= reference + epsilon && range.high >= reference - epsilon
+  const status = crosses ? 'cross' : range.high < reference ? 'below' : 'above'
+  const finding: Finding = {
+    id, title,
+    value: crosses ? '跨线待确认' : range.high < reference ? '低于标线' : '高于标线',
+    detail: `排水 ${fixed(volume)} mL（${interval(volumeRange, 'mL')}），密度 ${fixed(density)} g/mL，区间 ${interval(range, 'g/mL')}。`,
+    tone: crosses ? 'warn' : 'good',
+  }
+  return {kind: 'density', status, volume, volumeRange, density, range, crosses, finding}
+}
+
+export function evaluate(items: Item[], parameters: Parameters): Result {
   const reference = boundedInput(parameters.reference, 1, 0.1, 10)
   const rows: Density[] = []
   let below = 0
@@ -51,42 +100,16 @@ export function evaluate(items: Item[], parameters: Parameters): Result {
   let retest = 0
 
   const findings: Finding[] = items.map(item => {
-    const {values, name: title, id} = item
-    const retry = (detail: string): Finding => {
+    const verdict = analyzeItem(item, parameters)
+    if (verdict.kind === 'retest') {
       retest += 1
-      return {id, title, value: '待重测', detail, tone: 'warn'}
+      return {id: item.id, title: item.name, value: '待重测', detail: verdict.reason, tone: 'warn'}
     }
-    if (values.setup !== '完全浸没且无气泡') {
-      return retry(`浸没检查：${values.setup || '尚未登记'}。复查夹具、气泡和浸没深度后重抄液面。`)
-    }
-
-    const [mass, capacity, graduation, before, after] =
-      [values.mass, values.capacity, values.graduation, values.initial, values.final].map(numberInput)
-    if (![mass, capacity, graduation, before, after].every(Number.isFinite)
-        || mass <= 0 || mass > 2000 || capacity <= 0 || capacity > 250
-        || graduation <= 0 || graduation > capacity || before < 0 || after > capacity || after <= before) {
-      return retry('核对量筒容量和格距。浸没后读数须大于初读，两次液面须在量筒可读范围内。')
-    }
-    const volume = after - before
-    const volumeError = graduation + 2 * sight
-    const volumeRange = {low: volume - volumeError, high: volume + volumeError}
-    if (volumeRange.low <= epsilon) {
-      return retry(`排水差 ${fixed(volume)} mL，体积区间 ${interval(volumeRange, 'mL')} 触及零。换细格量筒，重新读取两次液面。`)
-    }
-
-    const density = mass / volume
-    const range = {low: Math.max(0, mass - massError) / volumeRange.high, high: (mass + massError) / volumeRange.low}
-    const crosses = range.low <= reference + epsilon && range.high >= reference - epsilon
-    rows.push({item, density, range, crosses})
-    if (crosses) onReference += 1
-    else if (range.high < reference) below += 1
+    rows.push({item, density: verdict.density, range: verdict.range, crosses: verdict.crosses})
+    if (verdict.crosses) onReference += 1
+    else if (verdict.status === 'below') below += 1
     else above += 1
-    return {
-      id, title,
-      value: crosses ? '跨线待确认' : range.high < reference ? '低于标线' : '高于标线',
-      detail: `排水 ${fixed(volume)} mL（${interval(volumeRange, 'mL')}），密度 ${fixed(density)} g/mL，区间 ${interval(range, 'g/mL')}。`,
-      tone: crosses ? 'warn' : 'good',
-    }
+    return verdict.finding
   })
 
   return {

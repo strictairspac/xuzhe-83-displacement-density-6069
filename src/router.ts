@@ -3,7 +3,8 @@ import Overview from './pages/Overview.vue'
 import Records from './pages/Records.vue'
 import Workbench from './pages/Workbench.vue'
 import Handoff from './pages/Handoff.vue'
-import { routes } from './core/workspace'
+import Intake from './pages/Intake.vue'
+import { routes, intakePath } from './core/workspace'
 
 export default createRouter({
   history: createWebHistory(),
@@ -12,6 +13,7 @@ export default createRouter({
     { path: routes[1], component: Records },
     { path: routes[2], component: Workbench },
     { path: routes[3], component: Handoff },
+    { path: intakePath, component: Intake },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })

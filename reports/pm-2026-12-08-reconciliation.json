@@ -1,0 +1,439 @@
+{
+  "generatedAt": "2026-12-08T05:08:09.691Z",
+  "batchId": "BATCH-20261208-PM",
+  "manifestTitle": "12月8日收班补录批次（三件道具）",
+  "counts": {
+    "received": 6,
+    "adopted": 2,
+    "duplicate": 3,
+    "quarantined": 1
+  },
+  "balanced": true,
+  "records": [
+    {
+      "id": "SB-01",
+      "propId": "D5",
+      "propName": "小玻璃坠",
+      "kind": "细格复测",
+      "arrivedAt": "2026-12-08T16:05:00+08:00",
+      "late": false,
+      "disposition": "adopted",
+      "reason": "细格复测精度优于上午粗格读数，采用为该道具当前读数（上午粗格单留档）。",
+      "payload": {
+        "mass": 6.4,
+        "capacity": 50,
+        "graduation": 0.5,
+        "initial": 12,
+        "final": 15.6
+      }
+    },
+    {
+      "id": "SB-02",
+      "propId": "D2",
+      "propName": "密封树脂环",
+      "kind": "复查回传（液面抄反）",
+      "arrivedAt": "2026-12-08T16:31:00+08:00",
+      "late": false,
+      "disposition": "quarantined",
+      "reason": "前后液面抄反：浸没前 63 mL 大于浸没后 40 mL，回单把前后液面倒置，整条隔离待核。",
+      "payload": {
+        "mass": 17.8,
+        "capacity": 100,
+        "graduation": 2,
+        "initial": 63,
+        "final": 40
+      }
+    },
+    {
+      "id": "SB-03",
+      "propId": "D5",
+      "propName": "小玻璃坠",
+      "kind": "重复回传",
+      "arrivedAt": "2026-12-08T16:40:00+08:00",
+      "late": false,
+      "disposition": "duplicate",
+      "reason": "重复回传：与SB-01的读数完全一致，只登记一次，本条忽略不新增记录。",
+      "payload": {
+        "mass": 6.4,
+        "capacity": 50,
+        "graduation": 0.5,
+        "initial": 12,
+        "final": 15.6
+      }
+    },
+    {
+      "id": "SB-04",
+      "propId": "D5",
+      "propName": "小玻璃坠",
+      "kind": "重复回传（上午粗格单补传）",
+      "arrivedAt": "2026-12-08T16:44:00+08:00",
+      "late": false,
+      "disposition": "duplicate",
+      "reason": "重复回传：与morning:D5的读数完全一致，只登记一次，本条忽略不新增记录。",
+      "payload": {
+        "mass": 6.4,
+        "capacity": 100,
+        "graduation": 2,
+        "initial": 48,
+        "final": 51
+      }
+    },
+    {
+      "id": "SB-05",
+      "propId": "D3",
+      "propName": "实心树脂条",
+      "kind": "迟到的独立平视复读",
+      "arrivedAt": "2026-12-08T17:46:00+08:00",
+      "late": true,
+      "disposition": "adopted",
+      "reason": "迟到但在收班截止前送到的有效独立复读，予以采用并更新该道具当前读数。",
+      "payload": {
+        "mass": 11.8,
+        "capacity": 50,
+        "graduation": 1,
+        "initial": 20,
+        "final": 29.5
+      }
+    },
+    {
+      "id": "SB-06",
+      "propId": "D3",
+      "propName": "实心树脂条",
+      "kind": "重复回传（迟到复读重发）",
+      "arrivedAt": "2026-12-08T17:55:00+08:00",
+      "late": false,
+      "disposition": "duplicate",
+      "reason": "重复回传：与SB-05的读数完全一致，只登记一次，本条忽略不新增记录。",
+      "payload": {
+        "mass": 11.8,
+        "capacity": 50,
+        "graduation": 1,
+        "initial": 20,
+        "final": 29.5
+      }
+    }
+  ],
+  "decision": {
+    "batchId": "BATCH-20261208-PM",
+    "propId": "D2",
+    "voidedRecordId": "SB-02",
+    "recommendation": "archive-morning",
+    "choice": "archive-morning",
+    "decidedBy": "reviewer",
+    "morningVerdict": "低于标线",
+    "morningDetail": "排水 23.00 mL（20.60–25.40 mL），密度 0.77 g/mL，区间 0.70–0.87 g/mL。",
+    "morningArchiveSafe": true,
+    "cost": {
+      "retestMinutes": 20,
+      "crew": "复核员 1 名 + 录入员 1 名",
+      "equipment": "细格量筒 1 只、辅助夹具、清水与刻度复核单",
+      "windowMinutes": 25,
+      "nextShiftCapacity": true,
+      "note": "完整重测含重排夹具、两次平视读数、保守区间复算与交叉核对；次班有复核员与细格量筒排班，可承接工单。"
+    },
+    "rationale": "抄反回传 SB-02 已整条隔离，不作为任何结论输入；密封树脂环（D2）上午平视粗格读数仍在档且协议完整，按当前平视方案复算为「低于标线」（排水 23.00 mL（20.60–25.40 mL），密度 0.77 g/mL，区间 0.70–0.87 g/mL。），体积下限未碰零、区间不属待重测。此刻整件重测约需 20 分钟双人复核与细格量筒，而收班窗口仅剩约 25 分钟且交接签发必须完成；抄反只证明回传环节出错，不否定上午好读数。按课堂可承担的复核代价，先用上午好读数把该道具并入本次归档（本周多定一组），同时把复查回传差错开成次班复查工单，不阻塞交接。",
+    "followUpTicket": "次班复查工单：核对 密封树脂环（D2）复查回传抄反原因（复查回单 · 志愿者 周（微信群回传）），用细格量筒双人轮读复测并回传规范读数单；隔离条 SB-02 留存备查。",
+    "decidedAt": "2026-12-08T05:08:09.691Z"
+  },
+  "archive": {
+    "choice": "archive-morning",
+    "itemCount": 3,
+    "items": [
+      {
+        "id": "D2",
+        "name": "密封树脂环",
+        "values": {
+          "mass": 17.8,
+          "capacity": 100,
+          "graduation": 2,
+          "initial": 40,
+          "final": 63,
+          "setup": "完全浸没且无气泡"
+        }
+      },
+      {
+        "id": "D3",
+        "name": "实心树脂条",
+        "values": {
+          "mass": 11.8,
+          "capacity": 50,
+          "graduation": 1,
+          "initial": 20,
+          "final": 29.5,
+          "setup": "完全浸没且无气泡"
+        }
+      },
+      {
+        "id": "D5",
+        "name": "小玻璃坠",
+        "values": {
+          "mass": 6.4,
+          "capacity": 50,
+          "graduation": 0.5,
+          "initial": 12,
+          "final": 15.6,
+          "setup": "完全浸没且无气泡"
+        }
+      }
+    ],
+    "headline": "3 件稳定归档，0 件区间跨线，0 件待重测",
+    "findings": [
+      {
+        "id": "D2",
+        "title": "密封树脂环",
+        "value": "低于标线",
+        "detail": "排水 23.00 mL（20.60–25.40 mL），密度 0.77 g/mL，区间 0.70–0.87 g/mL。"
+      },
+      {
+        "id": "D3",
+        "title": "实心树脂条",
+        "value": "高于标线",
+        "detail": "排水 9.50 mL（8.10–10.90 mL），密度 1.24 g/mL，区间 1.07–1.47 g/mL。"
+      },
+      {
+        "id": "D5",
+        "title": "小玻璃坠",
+        "value": "高于标线",
+        "detail": "排水 3.60 mL（2.70–4.50 mL），密度 1.78 g/mL，区间 1.40–2.41 g/mL。"
+      }
+    ]
+  },
+  "alternativeHold": {
+    "itemCount": 2,
+    "excluded": [
+      {
+        "propId": "D2",
+        "name": "密封树脂环",
+        "reason": "抄反回传 SB-02 隔离，复核决定整件留待重测。"
+      }
+    ],
+    "headline": "2 件稳定归档，0 件区间跨线，0 件待重测"
+  },
+  "signing": {
+    "handoffShape": {
+      "runId": "run-archive-test",
+      "at": "2026-12-08T05:08:09.691Z",
+      "note": "测试交接说明",
+      "batchId": "BATCH-20261208-PM",
+      "itemCount": 3,
+      "counts": {
+        "received": 6,
+        "adopted": 2,
+        "duplicate": 3,
+        "quarantined": 1
+      }
+    },
+    "recoveryChecks": [
+      "intent-then-crash-recovers-with-one-handoff-count-3",
+      "crash-after-commit-keeps-handoff-untouched",
+      "repeat-complete-no-new-handoff"
+    ]
+  },
+  "checks": [
+    {
+      "name": "收到 6 条",
+      "ok": true,
+      "detail": "{\"received\":6,\"adopted\":2,\"duplicate\":3,\"quarantined\":1}"
+    },
+    {
+      "name": "采用 2 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重复忽略 3 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "隔离 1 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "四桶恒等式平衡",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SB-01 细格复测采用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SB-05 迟到复读采用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SB-03 同单重发重复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SB-04 上午粗格单补传重复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SB-06 迟到复读重发重复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SB-02 抄反隔离",
+      "ok": true,
+      "detail": "前后液面抄反：浸没前 63 mL 大于浸没后 40 mL，回单把前后液面倒置，整条隔离待核。"
+    },
+    {
+      "name": "SB-02 检测到初读大于末读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D5 并入细格读数 0.5/12/15.6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D3 并入迟到复读 1/20/29.5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D2 保持上午好读数 2/40/63",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "采用留痕写入备注",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重复对账结果逐字一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重跑命中台账时记录数组不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D2 决定建议 archive-morning",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "上午读数复算安全",
+      "ok": true,
+      "detail": "低于标线"
+    },
+    {
+      "name": "代价评估完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "归档选样 3 件且唯一",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "归档顺序 D2/D3/D5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "归档结论 3 件稳定",
+      "ok": true,
+      "detail": "3 件稳定归档，0 件区间跨线，0 件待重测"
+    },
+    {
+      "name": "D2 低于标线",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D3 高于标线",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D5 细格后高于标线",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "留待重测分支归档 2 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "留待重测分支结论 2 件稳定",
+      "ok": true,
+      "detail": "2 件稳定归档，0 件区间跨线，0 件待重测"
+    },
+    {
+      "name": "第一步只落意图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第二步生成 1 条凭证",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接件数 = 同次归档 3 件",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "凭证带四桶条数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "中断恢复识别为补签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后恰好 1 条凭证且件数一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复凭证标记 recovered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后意图已清除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "凭证已存在时恢复不重复签发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已签发内容保持原样（指纹一致）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重复完成不新增凭证",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重复完成不改写凭证",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

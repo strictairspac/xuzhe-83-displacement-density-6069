@@ -8,7 +8,12 @@ export function readState(): State | undefined {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
     if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
-    return data
+    // 旧版本状态没有补录台账与签发意图，按空态归一，保证旧站点数据可继续使用。
+    return {
+      ...data,
+      intake: data.intake && typeof data.intake === 'object' && data.intake.ledgers ? data.intake : {ledgers: {}},
+      pendingSign: data.pendingSign ?? null,
+    } as State
   } catch {
     return undefined
   }
@@ -22,3 +27,5 @@ export function writeState(state: State) {
     return '浏览器无法保存本次更改，请释放存储空间后重试，或先导出交接凭证。'
   }
 }
+
+export const workspaceStorageKey = key

@@ -21,7 +21,10 @@ const visible = computed(() => matchingRecords(app.state.items, query.value, gro
 <template>
   <main>
     <SectionHead :title="meta.modules[1]" hint="筛选本批资料。演算可直接引用这里的记录。">
-      <AppButton v-if="editable" primary @click="edited = emptyRecord(fields)">新增记录</AppButton>
+      <div class="actions">
+        <RouterLink class="app-link" to="/intake" data-testid="records-intake-link">补录批次核对 →</RouterLink>
+        <AppButton v-if="editable" primary @click="edited = emptyRecord(fields)">新增记录</AppButton>
+      </div>
     </SectionHead>
     <section class="panel">
       <div class="filters">

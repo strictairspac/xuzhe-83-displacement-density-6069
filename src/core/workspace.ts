@@ -2,6 +2,8 @@ import config from '../../brief.json'
 
 export const meta = config
 export const routes = ['/', '/records', '/workbench', '/handoff'] as const
+export const intakePath = '/intake'
+export const intakeLabel = '补录批次'
 export const roles = [
   { value: 'operator', label: '录入员' },
   { value: 'reviewer', label: '复核员' },

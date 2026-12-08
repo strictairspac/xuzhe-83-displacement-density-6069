@@ -1,0 +1,236 @@
+{
+  "generatedAt": "2026-12-08T05:24:09.803Z",
+  "checks": [
+    {
+      "name": "导航包含补录批次入口",
+      "ok": true,
+      "detail": "量筒观察台道具与量筒读数密度区间复算课堂批次交接补录批次"
+    },
+    {
+      "name": "默认身份为录入员且可接收",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "收到 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "采用 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重复忽略 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "隔离 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "对账等式文本正确",
+      "ok": true,
+      "detail": "收到 6 = 采用 2 + 重复忽略 3 + 隔离 1"
+    },
+    {
+      "name": "平衡徽标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "逐条表格 6 行",
+      "ok": true,
+      "detail": "rows=6"
+    },
+    {
+      "name": "行处置分布 2/3/1",
+      "ok": true,
+      "detail": "adopted,quarantined,duplicate,duplicate,adopted,duplicate"
+    },
+    {
+      "name": "隔离行是 SB-02 且含抄反原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D5 已采用细格复测值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D3 已采用迟到复读值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D2 保持上午好读数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重跑提示未新增记录",
+      "ok": true,
+      "detail": "同一批补录重新运行：台账已存在，未新增任何记录（仍为收到 6 条；第 1 次回放）。"
+    },
+    {
+      "name": "重跑后台账记录逐字不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重跑后道具记录不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重跑次数显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "默认选中引擎建议：上午读数归档",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "决定已确认（上午归档）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "决定理由含代价与工单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "归档结论 headline 为 3 稳定",
+      "ok": true,
+      "detail": "3 件稳定归档，0 件区间跨线，0 件待重测"
+    },
+    {
+      "name": "归档 chips 恰好 D2/D3/D5",
+      "ok": true,
+      "detail": "密封树脂环 · D2（一件只归一种结果） | 实心树脂条 · D3（一件只归一种结果） | 小玻璃坠 · D5（一件只归一种结果）"
+    },
+    {
+      "name": "批次对应恰好 1 份归档演算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "签发后显示说明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接件数 = 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "凭证元数据含四桶对账",
+      "ok": true,
+      "detail": "批次 BATCH-20261208-PM · 交接件数 3（与同次归档 3 件一致）  · 读数对账 收到 6 = 采用 2 + 重复忽略 3 + 隔离 1"
+    },
+    {
+      "name": "重复签发被幂等拦截",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已签发交接内容保持原样",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重复归档不新增演算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接页件数与归档一致",
+      "ok": true,
+      "detail": "交接件数 3，与本次归档输入 3 件一致  · 读数对账 收到 6 = 采用 2 + 重复忽略 3 + 隔离 1"
+    },
+    {
+      "name": "交接页展示原始签发说明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导出凭证含 run 与 handoff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导出凭证结论为 3 稳定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导出凭证计数一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localStorage 已持久化最终状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新后出现中断恢复条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复按钮对复核员可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后交接件数 = 3",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "恢复后恰有 1 条凭证且意图清除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复凭证带 recovered 标记与原说明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复凭证对账条数完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接页恢复凭证件数一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Overview 渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Records 仍为 8 件道具（补录只更新读数不新增道具）",
+      "ok": true,
+      "detail": "8 / 8 条"
+    },
+    {
+      "name": "Workbench 表单渲染",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": []
+}
